@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply bg-emerald-950 text-emerald-50 antialiased overflow-x-hidden;
+  }
+}
+
+@layer components {
+  .eco-card {
+    @apply relative w-full aspect-[3/4] cursor-pointer transition-all duration-500;
+    transform-style: preserve-3d;
+  }
+  
+  .eco-card.flipped {
+    transform: rotateY(180deg);
+  }
+
+  .eco-card-front, .eco-card-back {
+    @apply absolute inset-0 w-full h-full rounded-xl shadow-lg flex items-center justify-center p-2 text-center;
+    backface-visibility: hidden;
+  }
+
+  .eco-card-back {
+    @apply bg-emerald-800 border-4 border-emerald-600 text-white;
+  }
+
+  .eco-card-front {
+    @apply bg-emerald-900 border-4;
+    transform: rotateY(180deg);
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-20px) scale(1.05); }
+}
+
+@keyframes blob-move {
+  0%, 100% { transform: translate(0, 0) rotate(0deg); }
+  33% { transform: translate(30px, -50px) rotate(120deg); }
+  66% { transform: translate(-20px, 20px) rotate(240deg); }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-blob {
+  animation: blob-move 20s infinite alternate ease-in-out;
+}
+
+.glass-panel {
+  @apply bg-emerald-900/40 backdrop-blur-md border border-white/10 shadow-2xl rounded-3xl;
+}
